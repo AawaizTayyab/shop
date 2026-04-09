@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ✅ MOBILE FIX -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cart - MyDaraz</title>
+
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div>MyDaraz</div>
+  <a href="index.html" id="home">Home</a>
+</header>
+
+<div class="cart-page">
+
+  <!-- LEFT SIDE -->
+  <div class="cart-left">
+
+    <!-- Select All -->
+    <div class="cart-header">
+      <input type="checkbox" id="selectAll">
+      <label for="selectAll">Select All</label>
+    </div>
+
+    <!-- Products -->
+    <div id="cartList"></div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="cart-summary">
+    <h3>Order Summary</h3>
+
+    <div class="line">
+      <span>Items Total</span>
+      <span>$<span id="itemsTotal">0</span></span>
+    </div>
+
+    <div class="line">
+      <span>Delivery Fee</span>
+      <span>$5</span>
+    </div>
+
+    <div class="line total">
+      <strong>Total</strong>
+      <strong>$<span id="grandTotal">0</span></strong>
+    </div>
+
+    <button id="checkoutBtn">
+  Proceed to Checkout
+</button>
+  </div>
+
+</div>
+
+<!-- JS at bottom (IMPORTANT) -->
+<script src="cart.js"></script>
+
+</body>
+</html>

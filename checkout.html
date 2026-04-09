@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - MyDaraz</title>
+<style>
+body {font-family: Arial, sans-serif; background: #f5f5f5; margin:0;}
+.navbar {display:flex; justify-content:space-between; align-items:center; background:#f85606; padding:15px; color:white;}
+.navbar a {color:white; text-decoration:none; margin-left:10px; font-weight:bold;}
+.container {max-width:900px; margin:20px auto; padding:10px;}
+h2 {text-align:center; margin-bottom:20px;}
+#checkoutList {display:flex; flex-direction:column; gap:15px;}
+.checkout-card {display:flex; align-items:center; background:white; padding:10px; border-radius:5px; gap:15px;}
+.checkout-card img {width:100px; height:100px; object-fit:cover; border-radius:5px;}
+.checkout-card div h3 {margin:0; font-size:18px;}
+.checkout-card div p {margin:5px 0; font-weight:bold; color:#f85606;}
+.checkout-card div input {width:30px; text-align:center; border:1px solid #ccc; border-radius:3px;}
+.checkout-card div button {padding:5px 10px; border:none; border-radius:3px; cursor:pointer; font-weight:bold;}
+.checkout-card button.removeBtn {margin-left:auto; background:#ff4d4d; color:white;}
+#placeOrderBtn {display:block; margin:20px auto 0 auto; padding:10px 20px; background:#f85606; color:white; border:none; border-radius:5px; cursor:pointer; font-size:16px; font-weight:bold;}
+#placeOrderBtn:hover {opacity:0.9;}
+#checkoutTotal {text-align:right; font-size:18px; font-weight:bold; margin-top:10px;}
+
+/* Form Popup Styles */
+#checkoutFormPopup {
+    display:none;
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+#checkoutFormPopup form {
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    max-width:400px;
+    width:90%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+#checkoutFormPopup h3 {margin-top:0; text-align:center; color:#f85606;}
+#checkoutFormPopup input {padding:8px; border-radius:5px; border:1px solid #ccc; font-size:14px;}
+#checkoutFormPopup button {padding:10px; background:#f85606; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:16px;}
+#checkoutFormPopup button:hover {opacity:0.9;}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">MyDaraz</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="cart.html">Cart 🛒</a>
+  </nav>
+</header>
+
+<main class="container">
+  <h2>Checkout</h2>
+  <div id="checkoutList"></div>
+  <div id="checkoutTotal"></div>
+  <button id="placeOrderBtn">Place Order</button>
+</main>
+
+<!-- Popup Form -->
+<div id="checkoutFormPopup">
+  <form id="checkoutForm">
+    <h3>Enter Your Details</h3>
+    <input type="text" id="userName" placeholder="Name" required>
+    <input type="text" id="userPhone" placeholder="Phone Number" required>
+    <input type="text" id="userAddress" placeholder="Address" required>
+    <button type="submit">Submit Order</button>
+  </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const checkoutList = document.getElementById("checkoutList");
+  const checkoutTotal = document.getElementById("checkoutTotal");
+  const placeOrderBtn = document.getElementById("placeOrderBtn");
+  const formPopup = document.getElementById("checkoutFormPopup");
+  const checkoutForm = document.getElementById("checkoutForm");
+
+  function updateTotal(){
+    const total = cart.reduce((sum,p)=>sum + p.price*p.qty,0);
+    checkoutTotal.textContent = "Total: $" + total.toFixed(2);
+  }
+
+  function displayCheckout(){
+    checkoutList.innerHTML = "";
+    if(cart.length===0){
+      checkoutList.innerHTML="<p>Your cart is empty!</p>";
+      checkoutTotal.textContent="";
+      return;
+    }
+    cart.forEach((p,i)=>{
+      const card=document.createElement("div");
+      card.className="checkout-card";
+      card.innerHTML=`
+        <img src="${p.image}" alt="${p.name}">
+        <div>
+          <h3>${p.name}</h3>
+          <p>Price: $${p.price}</p>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <button id="minus${i}">-</button>
+            <input type="text" value="${p.qty}" id="qty${i}" readonly>
+            <button id="plus${i}">+</button>
+          </div>
+        </div>
+        <button id="remove${i}" class="removeBtn">Remove</button>
+      `;
+      checkoutList.appendChild(card);
+      document.getElementById(`minus${i}`).addEventListener("click",()=>changeQty(i,-1));
+      document.getElementById(`plus${i}`).addEventListener("click",()=>changeQty(i,1));
+      document.getElementById(`remove${i}`).addEventListener("click",()=>removeItem(i));
+    });
+    updateTotal();
+  }
+
+  function changeQty(index, delta){
+    cart[index].qty+=delta;
+    if(cart[index].qty<1) cart[index].qty=1;
+    localStorage.setItem("cart",JSON.stringify(cart));
+    displayCheckout();
+  }
+
+  function removeItem(index){
+    cart.splice(index,1);
+    localStorage.setItem("cart",JSON.stringify(cart));
+    displayCheckout();
+  }
+
+  // Show popup on place order
+  placeOrderBtn.addEventListener("click", ()=>{
+    if(cart.length===0){
+      alert("Cart is empty!");
+      return;
+    }
+    formPopup.style.display="flex";
+  });
+
+  // Submit form and send message via WhatsApp
+  checkoutForm.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const name=document.getElementById("userName").value;
+    const phone=document.getElementById("userPhone").value;
+    const address=document.getElementById("userAddress").value;
+
+    // Prepare WhatsApp message
+    let message=`*New Order*%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0A%0AProducts:%0A`;
+    cart.forEach(p=>{
+      message+=`${p.name} - $${p.price} x ${p.qty}%0A`;
+    });
+    const total = cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+    message+=`%0ATotal: $${total.toFixed(2)}`;
+
+    // Send to admin WhatsApp number
+    const adminNumber = "YOUR_WHATSAPP_NUMBER"; // e.g., 923001234567
+    const whatsappURL=`https://wa.me/${923287345942}?text=${message}`;
+    window.open(whatsappURL,'_blank');
+
+    // Clear cart and close popup
+    localStorage.removeItem("cart");
+    cart=[];
+    displayCheckout();
+    formPopup.style.display="none";
+
+    // Notify user
+    alert("Order placed successfully! Admin will contact you soon.");
+  });
+
+  displayCheckout();
+});
+</script>
+
+</body>
+</html>

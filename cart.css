@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #f85606;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+}
+
+/* LAYOUT */
+.cart-page {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+#home{
+  height: 30px;
+  width: 6%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid white;
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+}
+/* LEFT */
+.cart-left {
+  flex: 3;
+}
+
+/* PRODUCT ITEM */
+.cart-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 10px;
+  margin-bottom: 10px;
+  gap: 10px;
+  border-radius: 5px;
+}
+
+.cart-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.details {
+  flex: 1;
+}
+
+.price {
+  color: #f85606;
+  font-weight: bold;
+  padding-bottom: 10px;
+}
+
+/* QTY */
+.qty button {
+  padding: 4px 8px;
+}
+
+/* REMOVE */
+.remove {
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  height: 30px;
+  width: 20%;
+  background-color: #f85606;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* RIGHT */
+.cart-summary {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  height: fit-content;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.total {
+  font-size: 18px;
+}
+
+#checkoutBtn {
+  margin-top:20px;
+  padding:10px;
+  width:100%;
+  background:#f85606;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* 📱 TABLET */
+@media (max-width: 1024px) {
+  .cart-page {
+    flex-direction: column;
+  }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-item img {
+    width: 70%;
+    height: 200px;
+  }
+
+  .details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+
+  .qty {
+    margin-top: 10px;
+  }
+
+  .cart-summary {
+    width: 90%;
+  }
+}

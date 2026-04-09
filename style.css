@@ -1,0 +1,159 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #f85606;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cart-link{
+  height: 2rem;
+  width: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid white;
+  margin-right: 3%;
+  border-radius: 12px;
+}
+
+.navbar input {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: none;
+  width: 60%;
+  border: none;
+}
+
+.cart-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* BURGER */
+.burger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+/* CATEGORY */
+.categories {
+  display: flex;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #fff;
+}
+
+.categories button {
+  background: #f5f5f5;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+
+.categories button:hover {
+  background: #f85606;
+  color: white;
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: white;
+}
+
+.mobile-menu button {
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.card img {
+  width: 90%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.price {
+  color: #f85606;
+  font-weight: bold;
+}
+
+.ratings span {
+  color: gold;
+}
+
+.card button {
+  padding: 8px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.addCart { background: #f85606; color: white; width: 45%;}
+.details { background: #ff9900; color: white; width: 30%; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+  .categories {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  #search {
+    width: 100%;
+  }
+  .cart-link{
+    width: 30%;
+  }
+  .card img{
+    width: 80%;
+  }
+  .details{
+    width: 30%;
+  }
+  .addCart{
+    width: 30%;
+  }
+}

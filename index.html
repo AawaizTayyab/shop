@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDaraz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">MyDaraz</div>
+
+  <input type="text" id="search" placeholder="Search...">
+
+  <a href="cart.html" class="cart-link">
+    Cart 🛒 (<span id="cartCount">0</span>)
+  </a>
+
+  <div class="burger" id="burger">☰</div>
+</header>
+
+<!-- Desktop Categories -->
+<div class="categories">
+  <button onclick="filterCategory('All')">All</button>
+  <button onclick="filterCategory('Electronics')">Electronics</button>
+  <button onclick="filterCategory('Fashion')">Fashion</button>
+  <button onclick="filterCategory('Home')">Home</button>
+  <button onclick="filterCategory('Books')">Books</button>
+</div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="filterCategory('All')">All</button>
+  <button onclick="filterCategory('Electronics')">Electronics</button>
+  <button onclick="filterCategory('Fashion')">Fashion</button>
+  <button onclick="filterCategory('Home')">Home</button>
+  <button onclick="filterCategory('Books')">Books</button>
+</div>
+
+<section class="container">
+  <div class="products" id="productList"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
