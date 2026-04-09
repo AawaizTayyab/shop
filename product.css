@@ -152,6 +152,8 @@ body {
   .buttons button {
     flex: 100%;
   }
+  #home{
+    width:40%;
 }
 
 /* 📱 SMALL MOBILE */
